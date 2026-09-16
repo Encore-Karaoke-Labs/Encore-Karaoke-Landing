@@ -144,20 +144,33 @@ const pages = [
   },
 ];
 
-const layout = fs.readFileSync("layout.html", "utf8");
+function build() {
+  const layout = fs.readFileSync("layout.html", "utf8");
 
-for (const page of pages) {
-  let content = "";
-  if (fs.existsSync(page.contentFile)) {
-    content = fs.readFileSync(page.contentFile, "utf8");
+  if (fs.existsSync("style.css"))
+    fs.copyFileSync("style.css", path.join(distDir, "style.css"));
+  if (fs.existsSync("script.js"))
+    fs.copyFileSync("script.js", path.join(distDir, "script.js"));
+  copyDir(path.join(__dirname, "assets"), path.join(distDir, "assets"));
+
+  for (const page of pages) {
+    let content = "";
+    if (fs.existsSync(page.contentFile)) {
+      content = fs.readFileSync(page.contentFile, "utf8");
+    }
+
+    let html = layout.replace("{{CONTENT}}", content);
+    for (const [key, value] of Object.entries(page.data)) {
+      html = html.split(`{{${key}}}`).join(value);
+    }
+
+    fs.writeFileSync(path.join(distDir, page.filename), html, "utf8");
   }
-
-  let html = layout.replace("{{CONTENT}}", content);
-  for (const [key, value] of Object.entries(page.data)) {
-    html = html.split(`{{${key}}}`).join(value);
-  }
-
-  fs.writeFileSync(path.join(distDir, page.filename), html, "utf8");
+  console.log(`[${new Date().toLocaleTimeString()}] Rebuild complete.`);
 }
 
-console.log("Build successfully generated in dist/ directory.");
+if (require.main === module) {
+  build();
+}
+
+module.exports = build;
