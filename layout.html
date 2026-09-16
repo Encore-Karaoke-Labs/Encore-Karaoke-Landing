@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="{{LANG}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{TITLE}}</title>
+    <meta name="title" content="{{TITLE}}" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="keywords" content="{{KEYWORDS}}" />
+    <meta name="robots" content="{{ROBOTS}}" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <link rel="canonical" href="{{CANONICAL}}" />
+    <link rel="alternate" hreflang="en" href="https://encorekaraoke.org/" />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://encorekaraoke.org/jp.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ko"
+      href="https://encorekaraoke.org/kr.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://encorekaraoke.org/"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Radio+Canada:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="shortcut icon" href="/assets/favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <nav>
+      <a class="nav-logo" href="{{NAV_HOME_URL}}">Encore</a>
+      <div class="nav-links">
+        <a href="https://studio.encorekaraoke.org" target="_blank"
+          >{{NAV_STUDIO}}</a
+        >
+        <a href="{{NAV_ACTION_URL}}">{{NAV_ACTION_LABEL}}</a>
+        <a
+          href="https://github.com/Encore-Karaoke-Labs/Encore-Karaoke/releases"
+          class="btn btn-nav"
+          target="_blank"
+          >{{NAV_DOWNLOAD}}</a
+        >
+      </div>
+    </nav>
+
+    {{CONTENT}}
+
+    <footer id="download">
+      <div class="footer-grid">
+        <div class="footer-brand scroll-anim">
+          <h2>ENCORE</h2>
+          <p>{{FOOTER_TAGLINE}}</p>
+        </div>
+        <div class="footer-col scroll-anim delay-1">
+          <h4>{{FOOTER_RESOURCES_TITLE}}</h4>
+          <a
+            href="https://github.com/Encore-Karaoke-Labs/Encore-Karaoke/releases"
+            >{{NAV_DOWNLOAD}}</a
+          >
+          <a href="{{FOOTER_FEATURES_URL}}">{{FOOTER_FEATURES_LABEL}}</a>
+          <a href="/request">{{FOOTER_REQUEST_LABEL}}</a>
+        </div>
+        <div class="footer-col scroll-anim delay-2">
+          <h4>{{FOOTER_CONNECT_TITLE}}</h4>
+          <a
+            href="https://github.com/Encore-Karaoke-Labs/Encore-Karaoke"
+            target="_blank"
+            >GitHub</a
+          >
+          <a href="https://company.encorekaraoke.org" target="_blank"
+            >{{FOOTER_COMPANY_LABEL}}</a
+          >
+          <a href="mailto:sky@encorekaraoke.org">{{FOOTER_SUPPORT_LABEL}}</a>
+        </div>
+      </div>
+      <div class="footer-bottom scroll-anim delay-3">
+        <div class="copyright">
+          &copy; 2026 Encore Karaoke Labs by Kessei, based in Manila.
+        </div>
+        <div class="made-with">{{FOOTER_MADE_WITH}}</div>
+      </div>
+    </footer>
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+    <script src="/script.js"></script>
+  </body>
+</html>
