@@ -9,6 +9,12 @@
   force = true
 
 [[redirects]]
+  from = "/ako-ang-bagyo"
+  to = "https://www.mediafire.com/file/m8752fzn2a8pzrr/SHEAN_-_Ako_Ang_Bagyo.mid/file"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/request.html"
   to = "https://docs.google.com/forms/d/e/1FAIpQLSetBiQ23S2rdnMBd52s6KD8ba8mNckyN5Lqb1fo25eaoWQRbQ/viewform?usp=dialog"
   status = 301
